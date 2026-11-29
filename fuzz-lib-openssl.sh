@@ -27,7 +27,12 @@ function getFuzzers() {
   software=${1:?SOFTWARE}
   # shellcheck disable=SC2010
   ls ~/sources/$software/fuzz/corpora/ |
-    grep -E -v '^(acert|client|cmp|cms.*|dtlsclient|pkcs.*|server|smime|x509)$' |
+    if ((RANDOM % 10)); then
+      # very long runtime
+      grep -E -v '^(acert|asn1|client|cmp|cms.*|crl|decoder|dtlsclient|dtlsserver|pkcs.*|quic-client|server|smime|x509)$'
+    else
+      grep .
+    fi |
     while read -r fuzzer; do
       exe=~/sources/$software/fuzz/$fuzzer
       idir=~/sources/$software/fuzz/corpora/$fuzzer

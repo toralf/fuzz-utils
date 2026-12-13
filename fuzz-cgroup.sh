@@ -6,27 +6,28 @@ function CreateCgroup() {
   local name=$cgdomain/${1:?NAME}
   local pid=${2:?PID}
 
+  # 2 vCPU for all fuzzers
+  cpu=2
+
   # put all fuzzers under 1 sub group
   if [[ ! -d $cgdomain ]]; then
     if mkdir $cgdomain 2>/dev/null; then
       echo "+cpu +cpuset +memory" >$cgdomain/cgroup.subtree_control
 
-      # 2 vCPU for all fuzzers
-      cpu=2
       echo "$((cpu * 100000)) 100000" >$cgdomain/cpu.max
       echo "20G" >$cgdomain/memory.max
-      echo "200G" >$cgdomain/memory.swap.max # stdout of the fuzzer is counted b/c it goes to a tmpfs
+      echo "200G" >$cgdomain/memory.swap.max # stdout of the fuzzer has to be counted too b/c it goes to a tmpfs
     fi
   fi
 
+  # fuzzer cgroup
   if ! mkdir $name; then
     echo " cannot create cgroup $name for pid $pid" 2>&1
     return 13
   fi
-
-  # per fuzzer
   echo "$pid" >$name/cgroup.procs
-  echo "$((1 * 100000)) 100000" >$name/cpu.max
+
+  echo "$((cpu * 100000)) 100000" >$name/cpu.max
   echo "10G" >$name/memory.max
 }
 

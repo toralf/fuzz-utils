@@ -29,7 +29,7 @@ function getFuzzers() {
   ls ~/sources/$software/fuzz/corpora/ |
     if ((RANDOM % 10)); then
       # very long runtime
-      grep -E -v '^(acert|asn1|client|cmp|cms.*|crl|decoder|dtlsclient|dtlsserver|pkcs.*|quic-client|server|smime|x509)$'
+      grep -E -v '^(acert|asn1|client|cmp|cms.*|crl|decoder|dtlsclient|dtlsserver|pkcs.*|quic-client|server|smime|store|x509)$'
     else
       grep .
     fi |

@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # set -x
 
-# user.max_user_namespaces must be greater than zero
 # example call:
-# bwrap.sh simple-http-server.py --address 1.2.3.4 --port 56789 --directory /tmp/www
+#   bwrap.sh simple-http-server.py --address 1.2.3.4 --port 56789 --directory /tmp/www
+#
+# Hint:
+#   user.max_user_namespaces must be greater than zero
 
 set -euf
 export LANG=C.utf8
